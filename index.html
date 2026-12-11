@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Sederhana — Stok Toko</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>📦 Inventory Sederhana</h1>
+    <p class="sub">Catat stok toko kecil: barang, stok masuk, stok keluar, sampai laporan. Data tersimpan di browser (localStorage), tanpa server.</p>
+  </div>
+</header>
+
+<nav class="nav wrap">
+  <button class="nav-btn aktif" data-view="dashboard">Dashboard</button>
+  <button class="nav-btn" data-view="barang">Barang</button>
+  <button class="nav-btn" data-view="mutasi">Stok Masuk / Keluar</button>
+  <button class="nav-btn" data-view="riwayat">Riwayat</button>
+  <button class="nav-btn" data-view="laporan">Laporan</button>
+</nav>
+
+<main class="wrap">
+  <div id="pesan" class="pesan" style="display:none"></div>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view aktif">
+    <div class="grid-stat">
+      <div class="card stat"><span class="label">Jenis Barang</span><strong id="stat-barang">0</strong></div>
+      <div class="card stat"><span class="label">Total Unit Stok</span><strong id="stat-stok">0</strong></div>
+      <div class="card stat"><span class="label">Nilai Stok (harga beli)</span><strong id="stat-nilai">Rp0</strong></div>
+      <div class="card stat perhatian"><span class="label">Barang Menipis</span><strong id="stat-menipis">0</strong></div>
+      <div class="card stat"><span class="label">Masuk Hari Ini</span><strong id="stat-masuk">0 item</strong></div>
+      <div class="card stat"><span class="label">Keluar Hari Ini</span><strong id="stat-keluar">0 item</strong></div>
+    </div>
+
+    <div class="grid-dua">
+      <div class="card">
+        <h2>⚠️ Barang yang Menipis</h2>
+        <p class="kecil">Stok sudah di bawah atau sama dengan stok minimum. Waktunya kulakan.</p>
+        <table>
+          <thead><tr><th>Kode</th><th>Nama</th><th>Stok</th><th>Minimum</th></tr></thead>
+          <tbody id="tabel-menipis"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>🕒 Aktivitas Terakhir</h2>
+        <p class="kecil">5 mutasi stok terbaru.</p>
+        <table>
+          <thead><tr><th>Tanggal</th><th>Kode</th><th>Nama</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
+          <tbody id="tabel-aktivitas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARANG -->
+  <section id="view-barang" class="view">
+    <div class="card">
+      <h2>📋 Daftar Barang</h2>
+      <div class="toolbar">
+        <input type="search" id="cari-barang" placeholder="Cari nama atau kode barang..." aria-label="Cari barang">
+        <select id="filter-kategori" aria-label="Filter kategori"></select>
+        <button class="btn" id="btn-export-barang" type="button">⬇ Ekspor CSV</button>
+      </div>
+      <p class="kecil" id="jumlah-barang"></p>
+      <div class="tabel-scroll">
+        <table>
+          <thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Harga Beli</th><th>Harga Jual</th><th>Aksi</th></tr></thead>
+          <tbody id="tabel-barang"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Tambah Barang Baru</h2>
+      <form id="form-tambah" class="form-grid">
+        <label>Kode Barang <input id="t-kode" required placeholder="cth: ATK-007"></label>
+        <label>Nama Barang <input id="t-nama" required placeholder="cth: Spidol Hitam"></label>
+        <label>Kategori <input id="t-kategori" required placeholder="cth: ATK" list="daftar-kategori"></label>
+        <datalist id="daftar-kategori">
+          <option value="ATK"><option value="Sembako"><option value="Minuman">
+          <option value="Makanan Ringan"><option value="Kebersihan">
+        </datalist>
+        <label>Satuan <input id="t-satuan" required placeholder="cth: pcs"></label>
+        <label>Harga Beli (Rp) <input id="t-beli" type="number" min="0" required value="0"></label>
+        <label>Harga Jual (Rp) <input id="t-jual" type="number" min="0" required value="0"></label>
+        <label>Stok Awal <input id="t-stok" type="number" min="0" step="1" required value="0"></label>
+        <label>Stok Minimum <input id="t-min" type="number" min="0" step="1" required value="5"></label>
+        <button class="btn primer" type="submit">Simpan Barang</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MUTASI -->
+  <section id="view-mutasi" class="view">
+    <div class="card">
+      <h2>🔄 Stok Masuk / Keluar</h2>
+      <p class="kecil">Stok keluar tidak bisa melebihi stok yang ada — aplikasi akan menolak kalau kurang.</p>
+      <form id="form-mutasi" class="form-grid">
+        <label>Barang
+          <select id="mutasi-kode"></select>
+        </label>
+        <label>Jenis Mutasi
+          <select id="mutasi-jenis">
+            <option value="masuk">Masuk (kulakan / retur masuk)</option>
+            <option value="keluar">Keluar (penjualan / rusak / retur keluar)</option>
+          </select>
+        </label>
+        <label>Jumlah <input id="mutasi-jumlah" type="number" min="1" step="1" required value="1"></label>
+        <label>Tanggal <input id="mutasi-tanggal" type="date" required></label>
+        <label class="lebar">Keterangan <input id="mutasi-keterangan" placeholder="cth: Penjualan harian, Kulakan dari agen"></label>
+        <button class="btn primer" type="submit">Catat Mutasi</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section id="view-riwayat" class="view">
+    <div class="card">
+      <h2>📜 Riwayat Stok</h2>
+      <div class="toolbar">
+        <button class="btn" id="btn-export-riwayat" type="button">⬇ Ekspor CSV</button>
+      </div>
+      <div class="tabel-scroll">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Kode</th><th>Nama</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
+          <tbody id="tabel-riwayat"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAPORAN -->
+  <section id="view-laporan" class="view">
+    <div class="card">
+      <h2>📊 Laporan per Kategori</h2>
+      <table>
+        <thead><tr><th>Kategori</th><th>Jenis Barang</th><th>Total Unit</th><th>Nilai Stok</th></tr></thead>
+        <tbody id="tabel-laporan"></tbody>
+      </table>
+      <div class="grid-stat" style="margin-top:1rem">
+        <div class="card stat"><span class="label">Total Nilai Stok (harga beli)</span><strong id="laporan-total-nilai">Rp0</strong></div>
+        <div class="card stat"><span class="label">Total Nilai Jual</span><strong id="laporan-total-jual">Rp0</strong></div>
+        <div class="card stat"><span class="label">Perkiraan Laba Kotor (jika semua terjual)</span><strong id="laporan-laba">Rp0</strong></div>
+      </div>
+      <div class="toolbar" style="margin-top:1rem">
+        <button class="btn" id="btn-cetak" type="button">🖨 Cetak Laporan</button>
+        <button class="btn bahaya" id="btn-reset" type="button">↺ Reset ke Data Contoh</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap kecil">
+  <p>Inventory Sederhana — proyek konsep buat portfolio. Data contoh: toko kelontong / ATK (20 barang, 5 kategori). Semua data tersimpan lokal di browser, tidak dikirim ke mana-mana.</p>
+</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
