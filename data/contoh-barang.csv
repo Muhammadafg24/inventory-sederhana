@@ -1,0 +1,21 @@
+kode,nama,kategori,satuan,harga_beli,harga_jual,stok,stok_min
+ATK-001,Pulpen Hitam 0.5,ATK,pcs,1800,3000,120,20
+ATK-002,Buku Tulis 38 Lembar,ATK,pcs,3500,5000,85,15
+ATK-003,Pensil 2B,ATK,pcs,1500,2500,200,30
+ATK-004,Penghapus Putih,ATK,pcs,1200,2000,8,15
+ATK-005,Penggaris 30 cm,ATK,pcs,2500,4000,45,10
+ATK-006,Kertas HVS A4 (1 rim),ATK,rim,42000,52000,12,5
+SMB-001,Beras Premium 5 kg,Sembako,karung,62000,72000,25,10
+SMB-002,Minyak Goreng 1 L,Sembako,botol,16500,19000,40,12
+SMB-003,Gula Pasir 1 kg,Sembako,kg,15500,18000,6,10
+SMB-004,Mie Instan Goreng,Sembako,pcs,2800,3500,150,24
+SMB-005,Telur Ayam 1 kg,Sembako,kg,24000,28000,18,5
+SMB-006,Kopi Sachet (1 renceng),Sembako,renceng,9500,12000,30,10
+MNM-001,Air Mineral 600 ml,Minuman,botol,2800,4000,96,24
+MNM-002,Teh Botol 450 ml,Minuman,botol,3500,5000,48,12
+MNM-003,Susu UHT Coklat 200 ml,Minuman,pcs,4500,6000,3,12
+MKN-001,Keripik Singkong 250 g,Makanan Ringan,pcs,8000,11000,35,10
+MKN-002,Biskuit Coklat 150 g,Makanan Ringan,pcs,6500,9000,22,10
+KBR-001,Sabun Cuci Piring 400 ml,Kebersihan,botol,9000,12000,15,6
+KBR-002,Deterjen Bubuk 800 g,Kebersihan,pcs,14000,18000,20,8
+KBR-003,Tisu Gulung (1 pak isi 4),Kebersihan,pak,16000,21000,9,6
