@@ -1,0 +1,163 @@
+:root {
+  --bg: #f4f1ea;
+  --card: #fffdf8;
+  --teks: #23201a;
+  --muted: #6f6a5e;
+  --garis: #e3ddd0;
+  --primer: #2f6b4f;
+  --primer-hover: #26573f;
+  --bahaya: #b3372f;
+  --bahaya-bg: #fdecea;
+  --aman-bg: #e6f4ec;
+  --aman-teks: #2f6b4f;
+  --masuk-bg: #e6f4ec;
+  --keluar-bg: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--teks);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 1rem; }
+
+.topbar {
+  background: var(--primer);
+  color: #fff;
+  padding: 1.4rem 0 1.2rem;
+}
+.topbar h1 { margin: 0; font-size: 1.6rem; }
+.topbar .sub { margin: 0.3rem 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1rem 0;
+}
+.nav-btn {
+  border: 1px solid var(--garis);
+  background: var(--card);
+  color: var(--teks);
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.nav-btn:hover { border-color: var(--primer); }
+.nav-btn.aktif { background: var(--primer); color: #fff; border-color: var(--primer); }
+
+main { padding: 1rem 1rem 2rem; }
+
+.view { display: none; }
+.view.aktif { display: block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.card h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+
+.grid-stat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.stat { text-align: left; margin-bottom: 0; }
+.stat .label { display: block; color: var(--muted); font-size: 0.85rem; }
+.stat strong { font-size: 1.35rem; }
+.stat.perhatian strong { color: var(--bahaya); }
+
+.grid-dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 720px) { .grid-dua { grid-template-columns: 1fr; } }
+
+.kecil { color: var(--muted); font-size: 0.88rem; }
+footer { padding-bottom: 2rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--garis); }
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.tabel-scroll { overflow-x: auto; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+  align-items: center;
+}
+.toolbar input[type="search"] { flex: 1; min-width: 200px; }
+
+input, select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+}
+input:focus, select:focus { outline: 2px solid var(--primer); outline-offset: 1px; }
+
+.btn {
+  font: inherit;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--garis);
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--primer); }
+.btn.primer { background: var(--primer); color: #fff; border-color: var(--primer); }
+.btn.primer:hover { background: var(--primer-hover); }
+.btn.bahaya { color: var(--bahaya); border-color: var(--bahaya); }
+.btn.bahaya:hover { background: var(--bahaya-bg); }
+.btn.kecil { padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+}
+.form-grid label { display: block; font-size: 0.9rem; color: var(--muted); }
+.form-grid label input, .form-grid label select { margin-top: 0.25rem; color: var(--teks); }
+.form-grid .lebar { grid-column: 1 / -1; }
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.aman, .badge.masuk { background: var(--aman-bg); color: var(--aman-teks); }
+.badge.bahaya, .badge.keluar { background: var(--bahaya-bg); color: var(--bahaya); }
+
+.pesan {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.pesan.ok { background: var(--aman-bg); color: var(--aman-teks); border: 1px solid #bcdcc8; }
+.pesan.error { background: var(--bahaya-bg); color: var(--bahaya); border: 1px solid #f2c1bd; }
+
+@media print {
+  .nav, .toolbar, .btn, #form-tambah, #form-mutasi { display: none !important; }
+  body { background: #fff; }
+  .card { border-color: #ccc; }
+}
